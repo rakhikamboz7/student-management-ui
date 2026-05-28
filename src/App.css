@@ -149,7 +149,7 @@ th {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.8px;
-  color: var(--text-muted);
+  color: var(--text);
   border-bottom: 1px solid var(--border);
 }
 td {

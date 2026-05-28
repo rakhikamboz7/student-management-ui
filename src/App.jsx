@@ -1,16 +1,51 @@
-import { useState } from 'react';
-import { Toaster } from 'react-hot-toast';
-import StudentsPage from './pages/StudentsPage';
-import ClassesPage from './pages/ClassesPage';
+import { useState } from 'react'
+import { Toaster } from 'react-hot-toast'
+import './App.css'
+import Sidebar from './components/Sidebar'
+import DashboardPage from './pages/DashboardPage'
+import StudentsPage from './pages/StudentsPage'
+import ClassesPage from './pages/ClassesPage'
+import SubjectsPage from './pages/SubjectsPage'
+import FeesPage from './pages/FeesPage'
+import Departments from './pages/Departments'
 
-import './App.css';
+import Parking from './pages/Parking'
+import Exams from './pages/Exams'
 
 function App() {
 
-  const [activePage, setActivePage] = useState('students');
+  const [activePage, setActivePage] = useState('dashboard')
+
+  const renderPage = () => {
+
+    switch (activePage) {
+
+      case 'dashboard':return <DashboardPage />
+      case 'students':return <StudentsPage />
+      case 'classes':return <ClassesPage />
+      case 'departments': return <Departments />
+      case 'subjects':return <SubjectsPage />
+      case 'fees':return <FeesPage />
+      case 'parking': return <Parking />
+      case 'exams': return <Exams />
+
+      
+      case 'results':
+        return (
+          <div className="page-placeholder">
+            <h2>Results Page</h2>
+            <p>Result management module coming soon.</p>
+          </div>
+        )
+
+      default:
+        return <DashboardPage />
+    }
+  }
 
   return (
     <div className="app">
+
       <Toaster
         position="top-right"
         toastOptions={{
@@ -18,39 +53,17 @@ function App() {
         }}
       />
 
-      <aside className="sidebar">
-        <div className="sidebar-brand">
-          <span className="brand-icon">🎓</span>
-          <span className="brand-name">StuTrack</span>
-        </div>
-
-        <nav className="sidebar-nav">
-          <button
-            className={`nav-item ${activePage === 'students' ? 'active' : ''}`}
-            onClick={() => setActivePage('students')}
-          >
-            <span className="nav-icon"></span>
-            Students
-          </button>
-
-          <button
-            className={`nav-item ${activePage === 'classes' ? 'active' : ''}`}
-            onClick={() => setActivePage('classes')}
-          ><span className="nav-icon"></span>
-            Classes
-          </button>
-
-        </nav>      
-
-      </aside>
+      <Sidebar
+        active={activePage}
+        onNav={setActivePage}
+      />
 
       <main className="main-content">
-        {activePage === 'students' && <StudentsPage />}
-        {activePage === 'classes' && <ClassesPage />}
+        {renderPage()}
       </main>
 
     </div>
-  );
+  )
 }
 
-export default App;
+export default App
